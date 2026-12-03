@@ -1,6 +1,6 @@
 ---
 layout: single
-permalink: /business/2026/12/03/白送咖啡收入全捐邻居-500美元起家的月入5万-poorboy-coffee/
+permalink: /business/2026/12/03/poorboy_coffee_brandon_sardi.md/
 title: "500美元起家做到月入5万的 Poorboy Coffee 社区口碑法"
 description: "摆摊卖咖啡，让路人随便给钱甚至免费拿，收入全捐给隔壁小店？拆解旧金山创业者 Brandon Sardi 如何用 500 美元起家打造月入 5 万的 Poorboy Coffee，以及他如何用 B 端外烩稳住现金流、用公益快闪引爆社区口碑。"
 date: 2026-12-03 10:00:00 -0800

@@ -11,7 +11,6 @@ header:
   teaser: /assets/wp-content/uploads/2026/12/poorboy_coffee_brandon_sardi_20261203.jpg
   image_description: "Poorboy Coffee 创始人 Brandon Sardi 咖啡外烩与社区公益快闪商业案例"
 categories:
-  - "商业拆解"
   - "创业"
 tags:
   - "北美创业"

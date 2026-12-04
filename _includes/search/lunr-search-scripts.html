@@ -5,6 +5,41 @@
 {% else %}
   {% assign lang = "en" %}
 {% endcase %}
-<script src="{{ '/assets/js/lunr/lunr.min.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/lunr/lunr-store.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/lunr/lunr-' | append: lang | append: '.js' | relative_url }}"></script>
+<script>
+(function() {
+  var loaded = false;
+  var loading = false;
+  var scripts = [
+    "{{ '/assets/js/lunr/lunr.min.js' | relative_url }}",
+    "{{ '/assets/js/lunr/lunr-store.js' | relative_url }}",
+    "{{ '/assets/js/lunr/lunr-' | append: lang | append: '.js' | relative_url }}"
+  ];
+
+  function loadScriptsSequentially(index, done) {
+    if (index >= scripts.length) {
+      if (done) done();
+      return;
+    }
+    var s = document.createElement("script");
+    s.src = scripts[index];
+    s.onload = function() { loadScriptsSequentially(index + 1, done); };
+    document.body.appendChild(s);
+  }
+
+  function triggerSearchLoad() {
+    if (loaded || loading) return;
+    loading = true;
+    loadScriptsSequentially(0, function() {
+      loaded = true;
+      loading = false;
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    var toggle = document.querySelector(".search__toggle");
+    var input = document.querySelector(".search-input");
+    if (toggle) toggle.addEventListener("click", triggerSearchLoad, { once: true });
+    if (input) input.addEventListener("focus", triggerSearchLoad, { once: true });
+  });
+})();
+</script>

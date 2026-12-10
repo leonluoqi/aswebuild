@@ -98,8 +98,3 @@ Voes & Co 营收翻倍却依然缺钱，再次印证了实体零售的铁律：*
 
 ---
 
-### 参考资料与信源
-1. *Retail Insider* (Dec 3, 2026): [Voes & Co Turns to Customer Ownership to Fund Canadian Retail Expansion](https://retail-insider.com/retail-insider/2026/12/voes-co-turns-to-customer-ownership-to-fund-canadian-retail-expansion/)
-2. *The CrowdSpace* (Dec 7, 2026): [Crowdfunding Weekly Digest: November 30–December 6, 2026](https://thecrowdspace.com/blog/crowdfunding-weekly-digest-november-30-december-6-2026/)
-3. *Portfolio.YVR*: [Desiree Dupuis Has a Passion for Veganizing Food & Fashion](https://folioyvr.com/2024/03/portfolio-yvr-desiree-dupuis-voes-co-kove-ocean/)
-4. *Voes & Co Official*: [We Are Live: Own a Piece of VOES & Co](https://voesandcompany.com/blogs/instagram/we-are-live-own-a-piece-of-voes-and-co)

@@ -1,3 +1,114 @@
 <!-- start custom footer snippets -->
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // 1. 排除不需要自动加链接的页面（如工具箱本身和条款页）
+  const path = window.location.pathname;
+  if (path.includes('/tools/') || path.includes('/terms/') || path.includes('/privacy/')) return;
+
+  // 2. 你的专属 Affiliate 映射字典（可随时增删）
+  const affiliateMap = {
+    "Shopify": "https://shopify.pxf.io/c/5878481/3323859/13624",
+    "Klaviyo": "https://www.klaviyo.com/partner/signup?utm_source=001iL00000NU6AoQAL&utm_medium=partner",
+    "Printify": "https://try.printify.com/aswebuild",
+    "Gorgias": "https://partner.gorgias.com/aswebuild",
+    "Synder": "https://partnerstack.synder.com/aswebuild",
+    "Google Workspace": "https://sharegoogleworkspace.advocate.impact.com/mzZtqKB",
+    "Bluehost": "https://bluehost.sjv.io/aswebuild",
+    "Hostinger": "https://hostinger.com/?REFERRALCODE=aswebuild/",
+    "WhatConverts": "https://partners.whatconverts.com/aswebuild",
+    "ClickUp": "https://try.web.clickup.com/aswebuild",
+    "monday.com": "https://try.monday.com/aswebuild",
+    "Gusto": "https://get.gusto.com/bfkzrsqczcv1",
+    "Deel": "https://get.deel.com/aswebuild",
+    "Jibble": "https://affiliate.jibble.io/aswebuild",
+    "Salesforce": "https://salesforce.partnerlinks.io/aswebuild",
+    "Dubsado": "https://www.dubsado.com/?c=qilin21&via=qilin21",
+    "Emergent": "https://get.emergent.sh/aswebuild",
+    "ElevenLabs": "https://try.elevenlabs.io/aswebuild",
+    "Flippa": "https://referral.flippa.com/aswebuild"
+  };
+
+  const contentArea = document.querySelector(".page__content");
+  if (!contentArea) return;
+
+  // 3. 记录本页已替换过的词（每篇文章每个工具只替换第一次出现，阅读体验最佳且防过度营销）
+  const linkedTerms = new Set();
+  const keywords = Object.keys(affiliateMap).sort((a, b) => b.length - a.length);
+  const regex = new RegExp(`\\b(${keywords.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'gi');
+
+  // 4. 遍历正文纯文本节点，安全跳过 <a>、<h1>-<h6>、<code>、<pre>
+  const walker = document.createTreeWalker(contentArea, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (node) {
+      const parent = node.parentElement;
+      if (!parent) return NodeFilter.FILTER_REJECT;
+      if (parent.closest('a, h1, h2, h3, h4, h5, h6, code, pre, script, style, .awb-no-auto-link')) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+
+  const textNodes = [];
+  let currentNode;
+  while ((currentNode = walker.nextNode())) {
+    textNodes.push(currentNode);
+  }
+
+  let hasReplaced = false;
+
+  textNodes.forEach(node => {
+    const text = node.nodeValue;
+    if (!regex.test(text)) return;
+    regex.lastIndex = 0;
+
+    const fragment = document.createDocumentFragment();
+    let lastIndex = 0;
+    let match;
+
+    while ((match = regex.exec(text)) !== null) {
+      const matchedWord = match[0];
+      const canonicalKey = keywords.find(k => k.toLowerCase() === matchedWord.toLowerCase());
+
+      // 添加匹配前的普通文本
+      if (match.index > lastIndex) {
+        fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      }
+
+      // 若该工具在本页尚未加过链接，则转化为标准带 rel="sponsored" 的推广链接
+      if (canonicalKey && !linkedTerms.has(canonicalKey)) {
+        linkedTerms.add(canonicalKey);
+        hasReplaced = true;
+
+        const a = document.createElement("a");
+        a.href = affiliateMap[canonicalKey];
+        a.textContent = matchedWord;
+        a.target = "_blank";
+        a.rel = "sponsored noopener";
+        a.style.borderBottom = "1px dashed #8A2520";
+        a.title = `访问 ${canonicalKey} 官方合作通道`;
+        fragment.appendChild(a);
+      } else {
+        fragment.appendChild(document.createTextNode(matchedWord));
+      }
+
+      lastIndex = regex.lastIndex;
+    }
+
+    if (lastIndex < text.length) {
+      fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+    node.parentNode.replaceChild(fragment, node);
+  });
+
+  // 5. 合规自动披露：只要本页自动生成了任意推广链接，就在正文顶部自动插入一行加拿大竞争局/FTC合规声明
+  if (hasReplaced) {
+    const disclosure = document.createElement("div");
+    disclosure.style.cssText = "margin: 0 0 20px 0; padding: 10px 14px; background: #F6F4EF; border-left: 3px solid #8A2520; font-size: 12.5px; color: #5A5853; border-radius: 4px;";
+    disclosure.innerHTML = '📌 <strong>利益关联披露（Disclosure）：</strong>本文包含部分商业合作推广链接（Affiliate Links）。通过文中工具链接注册不会增加您的任何额外费用，本站可能会获得官方推荐佣金支持。';
+    contentArea.insertBefore(disclosure, contentArea.firstChild);
+  }
+});
+</script>
+
 <!-- end custom footer snippets -->
